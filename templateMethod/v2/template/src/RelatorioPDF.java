@@ -9,7 +9,7 @@ import java.io.ByteArrayOutputStream;
 public class RelatorioPDF extends Relatorio {
 
     @Override
-    protected byte[] formatarConteudo() throws Exception {
+    protected byte[] formatarConteudo()  {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         Document documento = new Document();
 
@@ -26,11 +26,11 @@ public class RelatorioPDF extends Relatorio {
         tabela.addCell("Unitário (R$)");
         tabela.addCell("Total (R$)");
 
-        for (Venda v : dados) {
-            tabela.addCell(v.getProduto());
-            tabela.addCell(String.valueOf(v.getQuantidade()));
-            tabela.addCell(String.format("%.2f", v.getPreco()));
-            tabela.addCell(String.format("%.2f", v.getTotal()));
+        for (int i= 0; i< dados.size();i++) {
+            tabela.addCell(dados.get(i).getProduto());
+            tabela.addCell(String.valueOf(dados.get(i).getQuantidade()));
+            tabela.addCell(String.format("%.2f", dados.get(i).getPreco()));
+            tabela.addCell(String.format("%.2f", dados.get(i).getTotal()));
         }
 
         documento.add(tabela);
