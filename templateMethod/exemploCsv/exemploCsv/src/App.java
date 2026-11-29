@@ -4,27 +4,27 @@ import com.opencsv.CSVWriter;
 
 public class App {
     public static void main(String[] args) throws Exception {
-        // 1. Cria o arquivo CSV
-        CSVWriter escritor = new CSVWriter(
-            new FileWriter("planilha.csv")
-        );
+        //Criar o arquivo csv
 
-        // 2. Cria o cabeçalho
-        String[] cabecalho = {"Nome", "Idade", "Curso"};
+        CSVWriter  escritor= new CSVWriter(new FileWriter("planilha.csv"));
 
-        escritor.writeNext(cabecalho);
+        //Criar o cabeçalho 
 
-        // 3. Adiciona os dados
-        String[] aluno1 = {"João", "20", "Informática"};
+        String [] cabeçalho = {"Nome", "Curso","Período"};
 
-        String[] aluno2 = {"Maria", "22", "ADS"};
+        escritor.writeNext(cabeçalho);
 
-        escritor.writeNext(aluno1);
+        //Adicionando dados na planilha
 
-        escritor.writeNext(aluno2);
+        String [] linha1 = {"Tiago", "ADS","1º"};
+        String [] linha2 = {"Zezinho", "Informática","2º"};
 
-        // 4. Fecha o arquivo
+        escritor.writeNext(linha1);
+        escritor.writeNext(linha2);
+
+        // Fechando o arquivo
         escritor.close();
-    
+       
+
     }
 }
