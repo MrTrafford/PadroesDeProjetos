@@ -1,5 +1,10 @@
 
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.util.ArrayList;
+
+
 
 public abstract class Relatorio {
     protected   ArrayList <Venda>listaDeVendas;
@@ -9,8 +14,9 @@ public abstract class Relatorio {
 
     protected  byte[] conteudo;
     //Método template
-    public  void gerarRelatorio(String nomeArquivo){
+    public  void gerarRelatorio(String nomeArquivo) throws Exception{
         //Coordenar as estapas do processo de geração de relatório
+        this.nomeArquivo=nomeArquivo;
         carregarDados();
         processarInformacoes();
         formatarConteudo();
@@ -34,11 +40,13 @@ public abstract class Relatorio {
         }
     }
     //Etapa 3
-    protected abstract void formatarConteudo();
+    protected abstract void formatarConteudo() throws  Exception;
     //Etapa 4
-    private void exportarRelatorio(){
+    private void exportarRelatorio() throws Exception{
         System.out.println("Exportando o relatório");
-
+        FileOutputStream arquivo = new FileOutputStream(nomeArquivo);
+        arquivo.write(conteudo);
+        arquivo.close();
     }
     
 
